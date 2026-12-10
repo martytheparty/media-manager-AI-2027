@@ -40,6 +40,7 @@ Example:
 
 | Range | Area |
 |---|---|
+| 000–099 | Setup |
 | 100–199 | Login and authentication |
 | 200–299 | Media import |
 | 300–399 | Media management |
