@@ -1,0 +1,218 @@
+# Domain Model
+
+## Purpose
+
+This document defines the vocabulary, concepts, and relationships used throughout the Media Manager project.
+
+Its purpose is to establish a shared understanding of the application domain for both human developers and AI coding assistants.
+
+Consistent terminology is important. The same concept should have the same meaning throughout project documentation, specifications, source code, user interfaces, and tests.
+
+This document describes the conceptual domain of the application. It does not define database schemas, programming interfaces, or implementation details.
+
+## Guiding Principles
+
+- Use established domain terms consistently throughout the project.
+- Give each term a clear and unambiguous definition.
+- Define relationships between concepts, not just individual concepts.
+- Distinguish concepts that may appear similar but have different responsibilities.
+- Do not invent definitions or relationships when they have not been established.
+- Identify unresolved questions rather than silently making assumptions.
+- Update this document as the understanding of the application evolves.
+
+The domain model should describe the application domain, not be dictated by the current implementation.
+
+## 1. Vocabulary
+
+This section defines terms used throughout the project.
+
+Definitions should describe what a concept means within Media Manager, rather than simply providing a generic dictionary definition.
+
+### Media and Publication
+
+| Term | Definition |
+|---|---|
+| Media | A photograph or video managed by the application. |
+| Media Item | One individual photograph or video. |
+| Collection | A named grouping of Media Items. |
+| Event | An occasion associated with a group of media. |
+| Import | The process of bringing locally available media into Media Manager. |
+| Publication | The process of making media available for public viewing. |
+| Gallery | A public-facing presentation of published media. |
+
+### SFTP and Remote Server
+
+| Term | Definition |
+|---|---|
+| Remote Server | The server used by the application to make published media available. |
+| SFTP | Secure File Transfer Protocol. The protocol used by Media Manager to communicate with the Remote Server and transfer files. |
+| SFTP Connection | An authenticated connection between Media Manager and the Remote Server using SFTP. |
+| SFTP Connection Test | A user-requested operation that verifies the application's ability to connect to the Remote Server, authenticate, access the configured Remote Directory, upload a test record, and verify that the record exists. |
+| Port | The network port used to establish the SFTP connection to the Remote Server. |
+| User Name | The account name supplied to the Remote Server for authentication. |
+| Remote Directory | An existing directory on the Remote Server where Media Manager places uploaded files. The application does not create this directory. |
+| Credentials | The authentication information required to access the Remote Server. The current authentication method uses a User Name and Password. |
+| Password | The secret associated with the User Name and used to authenticate with the Remote Server. |
+
+### Credential Data and Encryption
+
+| Term | Definition |
+|---|---|
+| Credential Data Object | The complete JSON object containing the saved Remote Server connection information and related properties. |
+| Credential Data | The information contained within the Credential Data Object. |
+| Encrypted Credential Data | The serialized and encrypted representation of the Credential Data Object that is stored by the application. |
+| SFTP Credentials | The User Name and Password used to authenticate with the Remote Server. |
+| Encryption Key | The secret value used by the application to encrypt and decrypt the Credential Data Object. It is separate from the Credential Data Object itself. |
+| Key | An ambiguous term that must be qualified by context. It may refer to an Encryption Key or to the `key` property inside the Credential Data Object. These are not interchangeable. |
+| Encrypted | Describes data that has been transformed using an encryption process and cannot be recovered without the appropriate decryption key. In this project, the term primarily refers to Encrypted Credential Data. |
+
+These definitions are initial working definitions. They may be refined as the project develops.
+
+## 2. Concepts and Relationships
+
+This section describes how the concepts in the vocabulary relate to one another.
+
+The relationships defined here should help developers understand the responsibilities and boundaries of each concept.
+
+### Media and Publication
+
+- A Collection contains Media Items.
+- An Event may be associated with one or more Collections.
+- A Media Item may belong to multiple Collections.
+- Media Items can be imported without being published.
+- Published media is made available through a public-facing Gallery.
+
+### SFTP and Remote Server
+
+- Media Manager communicates with the Remote Server using SFTP.
+- An SFTP Connection requires a server address, Port, User Name, Password, and Remote Directory configuration.
+- The SFTP Connection Test verifies that the configured connection and Remote Directory can be used.
+- The Remote Directory must already exist on the Remote Server.
+- The application must not create the Remote Directory.
+
+### Credential Data and Encryption
+
+- The Credential Data Object contains the information needed to establish an SFTP Connection.
+- The Credential Data Object is serialized as JSON before encryption.
+- The entire serialized Credential Data Object is encrypted and stored as a single value.
+- The Encryption Key is required to decrypt the stored Credential Data Object.
+- The Encryption Key is not obtained from the encrypted Credential Data Object.
+- The `key` property inside the Credential Data Object is ordinary data. It is not the Encryption Key used to decrypt the object.
+- The application supports a built-in default Encryption Key and an optional user-supplied Encryption Key.
+- When custom-key mode is active, the user-supplied Encryption Key must be available before the Credential Data Object can be decrypted.
+- Successful decryption and JSON parsing reconstruct the original Credential Data Object, including its `key` property.
+
+## 3. Rules and Distinctions
+
+This section documents important distinctions and domain rules that should remain consistent throughout the application.
+
+### Importing and Publishing
+
+Importing media and publishing media are separate operations.
+
+Importing brings media into the application's management environment. Publishing makes selected media available for public viewing.
+
+A successful import does not imply that the media has been published.
+
+### Collections and Events
+
+A Collection and an Event are different concepts.
+
+A Collection groups Media Items. An Event describes an occasion associated with media.
+
+The exact relationship between Events and Collections remains subject to further definition.
+
+### Media Management and Remote Publication
+
+The Remote Server is the destination for published media. It is not the primary workspace for managing media.
+
+The primary purpose of Media Manager is to make sharing large collections of photographs and videos practical.
+
+Remote storage is a supporting capability, not the application's central purpose.
+
+### Credentials and Connection Configuration
+
+SFTP Credentials and connection configuration are related but distinct.
+
+SFTP Credentials provide the authentication information needed to access the Remote Server. Connection configuration identifies where and how to connect, including the server address, Port, and Remote Directory.
+
+The User Name and Password are currently the authentication credentials. The other connection settings are not secrets merely because they are stored alongside the credentials.
+
+### Credential Data Object and Encryption Key
+
+The Credential Data Object and the Encryption Key are separate concepts.
+
+The Credential Data Object is the complete JSON object containing the saved connection information and related properties.
+
+The Encryption Key is used by the encryption and decryption process. It must be available independently of the encrypted Credential Data Object.
+
+The `key` property inside the Credential Data Object is simply part of the JSON object. It must remain part of the object when the entire Credential Data Object is serialized and encrypted.
+
+An AI coding assistant must not assume that the JSON `key` property is the Encryption Key or remove it from the object during encryption or decryption.
+
+### Encrypted and Decrypted Credential Data
+
+Encrypted Credential Data is the stored representation of the Credential Data Object.
+
+Decrypted Credential Data is the original JSON object recovered using the appropriate Encryption Key.
+
+The application must not treat encrypted data as usable connection configuration until it has been successfully decrypted and parsed.
+
+A decryption failure must not cause the application to silently fall back to another Encryption Key or overwrite the existing Encrypted Credential Data.
+
+## 4. Ambiguous Terminology
+
+Some terms are commonly used to describe different things. Within this project, use the qualified terminology whenever ambiguity is possible.
+
+| Ambiguous Term | Preferred Term | Meaning |
+|---|---|---|
+| Key | Encryption Key | The secret used to encrypt and decrypt the Credential Data Object. |
+| `key` | Credential Data Object `key` property | An ordinary property in the JSON Credential Data Object. |
+| Credentials | SFTP Credentials | The User Name and Password used for Remote Server authentication. |
+| Port | SFTP Port | The network port used for the SFTP connection. |
+| Directory | Remote Directory | The existing destination directory on the Remote Server. |
+| Test | SFTP Connection Test | The complete user-requested connection, authentication, directory access, upload, and verification operation. |
+| Encrypted | Encrypted Credential Data | The stored encrypted representation of the Credential Data Object. |
+
+When writing code or documentation, prefer the more specific term when it prevents confusion.
+
+## 5. Unresolved Questions
+
+This section records domain questions that have not yet been answered.
+
+Unresolved questions should remain visible until a decision is made. AI coding assistants must not treat an unanswered question as permission to invent a permanent domain rule.
+
+Initial questions:
+
+- Can a Media Item belong to multiple Collections?
+- Can a Collection exist without being associated with an Event?
+- Can an Event contain multiple Collections?
+- Can a Gallery present multiple Collections?
+- Can the same Media Item be included in multiple Galleries?
+- What is the precise distinction between imported, managed, prepared, and published media?
+- Does publication always involve an entire Collection, or can individual Media Items be published independently?
+- Should the application support additional SFTP authentication methods beyond User Name and Password?
+- Should the application eventually track when the Remote Server was last successfully tested?
+
+These questions are starting points, not a complete list.
+
+## 6. Maintaining the Domain Model
+
+This document should evolve alongside the project's understanding of its domain.
+
+When new concepts or relationships are introduced:
+
+1. Check whether an existing term already describes the concept.
+2. Prefer an existing term when its meaning is appropriate.
+3. Add a new term when a genuinely different concept is needed.
+4. Define its relationships to existing concepts.
+5. Record unresolved questions where the domain is not yet understood.
+6. Update the document when a definition or relationship changes.
+
+Changes to established domain terminology should be deliberate. Do not silently introduce competing names for the same concept.
+
+When an implementation proposal conflicts with this document, identify the conflict rather than silently changing the meaning of the domain.
+
+## Guiding Principle
+
+**The domain model defines the language and concepts of Media Manager. The implementation should reflect that model, not redefine it.**
