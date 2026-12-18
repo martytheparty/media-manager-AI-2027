@@ -1,4 +1,4 @@
-# 100 - Create First Event
+# 300 - Create First Event
 
 ## Purpose
 
