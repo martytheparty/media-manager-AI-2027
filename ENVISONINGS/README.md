@@ -43,7 +43,7 @@ Example:
 | 000–099 | Setup |
 | 100–199 | Login and authentication |
 | 200–299 | Media import |
-| 300–399 | Media management |
+| 300–399 | Event, Catalog, & Media management |
 | 400–499 | Media publication |
 | 500–599 | Public media viewing |
 
