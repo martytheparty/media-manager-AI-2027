@@ -105,5 +105,5 @@ These items are suggestions for human review and approval before work begins.
 - **ID:** ACT-002 | **Finding:** CA-002 | **Suggested action:** Decide and document Event-to-Collection and Media Item-to-Collection cardinalities; mark unresolved relationships provisional until decided. | **Priority:** High
 - **ID:** ACT-003 | **Finding:** CA-006 | **Suggested action:** Define publication granularity and intended-media rules, then make the Event status definitions calculable. | **Priority:** Medium
 - **ID:** ACT-004 | **Finding:** CA-003 | **Suggested action:** Confirm the walkthrough number ranges and update the Envisionings index to list the actual walkthroughs. | **Priority:** Medium
-- **ID:** ACT-005 | **Finding:** CA-005 | **Suggested action:** Align walkthrough headings with filenames under the chosen naming convention. | **Priority:** Low
-- **ID:** ACT-006 | **Finding:** CA-004 | **Suggested action:** Confirm the deletion of the duplicate credential file as intentional and keep one canonical credential-storage document. | **Priority:** Low
+- **ID:** ACT-005 | **Finding:** CA-005 | **Suggested action:** Align walkthrough headings with filenames under the chosen naming convention. | **Priority:** Low | RESPONSE - CONFIRMED (PLEASE RETEST)
+- **ID:** ACT-006 | **Finding:** CA-004 | **Suggested action:** Confirm the deletion of the duplicate credential file as intentional and keep one canonical credential-storage document. | **Priority:** Low | RESPONSE - CONFIRMED (NO RETEST REQUIRED)
