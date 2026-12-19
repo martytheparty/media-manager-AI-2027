@@ -44,8 +44,9 @@ Example:
 | 100–199 | Login and authentication |
 | 200–299 | Media import |
 | 300–399 | Event, Catalog, & Media management |
-| 400–499 | Media publication |
-| 500–599 | Public media viewing |
+| 500–599 | Event publishing |
+| 500–599 | Media uploads |
+| 600–699 | Public media viewing |
 
 Numbers identify and organize walkthroughs. They do not represent development priority or implementation order.
 

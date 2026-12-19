@@ -81,14 +81,13 @@ The test performs the following operations:
 1. Connect to the configured server using SFTP.
 2. Authenticate using the configured username and password.
 3. Access the configured remote directory.
-4. Upload a small temporary test file to that directory.
-5. Verify that the test file exists in the expected remote location.
-6. Remove the temporary test file.
-7. Report the test results to the user.
+4. Upload a small JSON test record named `sftp-connection-test.json` to that directory.
+5. Verify that the test record exists in the expected remote location.
+6. Report the test results to the user.
 
-The test file must be temporary and must not be left behind as ordinary published media.
+The test record is intentionally retained on the remote server. It is not ordinary published media and must not be treated as part of the user's media collections.
 
-If the upload succeeds but the verification or cleanup fails, the result must identify that failure rather than reporting an entirely successful test.
+If a test record from a previous successful test already exists, a subsequent successful test overwrites it with the new test record.
 
 The test must not create the configured remote directory.
 
@@ -101,9 +100,9 @@ The user should be able to see that:
 - The server connection succeeded.
 - Authentication succeeded.
 - The configured remote directory was accessible.
-- A test file was uploaded successfully.
-- The test file was verified in the expected location.
-- The temporary test file was removed.
+- The test record was uploaded successfully.
+- The test record was verified in the expected location.
+- The test record remains on the remote server.
 
 The application can then treat the remote server configuration as successfully tested.
 
@@ -122,14 +121,16 @@ Examples include:
 - The configured remote directory could not be accessed.
 - The remote directory does not exist.
 - The account does not have permission to upload files.
-- The test file could not be verified.
-- The temporary test file could not be removed.
+- The test record could not be uploaded.
+- The test record could not be verified.
 
-Where possible, the application should distinguish between connection, authentication, directory-access, upload, verification, and cleanup failures.
-
-The user should be able to review the configuration and run the test again.
+Where possible, the application should distinguish between connection, authentication, directory-access, upload, and verification failures.
 
 A failed test must not be reported as a successful connection.
+
+If a test fails before a new test record is successfully uploaded, an existing test record must not be removed. The application should report the failure without treating the presence of an older record as proof that the current test succeeded.
+
+The user should be able to review the configuration and run the test again.
 
 ## Testing an Existing Configuration
 
@@ -158,6 +159,8 @@ A more complete workflow for correcting an existing configuration that has stopp
 - The user explicitly initiates connection tests.
 - The application should not create remote directories.
 - The application should test actual upload capability, not merely successful authentication.
+- The test record is retained on the remote server and overwritten by a subsequent successful test.
+- The test record is not ordinary published media.
 - Error messages should identify the operation that failed.
 - The user should be able to revisit the configuration and test the connection again.
 - Hosting-provider setup and administration remain outside the scope of Media Manager.
@@ -181,9 +184,9 @@ This walkthrough is considered implemented when:
 3. The user can explicitly test the saved configuration.
 4. The test verifies SFTP connectivity and username/password authentication.
 5. The test confirms access to the configured, existing remote directory.
-6. The test uploads a temporary file and verifies that it exists in the expected remote location.
-7. The test removes the temporary file when possible and reports cleanup failures.
-8. The application clearly reports successful and unsuccessful test results.
-9. The user can return to the configuration and run the test again.
-10. Media Manager never attempts to create the configured remote directory.
-
+6. The test uploads `sftp-connection-test.json` and verifies that it exists in the expected remote location.
+7. The test record remains on the remote server after a successful test.
+8. A subsequent successful test overwrites the existing test record rather than creating another record or removing it.
+9. The application clearly reports successful and unsuccessful test results.
+10. The user can return to the configuration and run the test again.
+11. Media Manager never attempts to create the configured remote directory.

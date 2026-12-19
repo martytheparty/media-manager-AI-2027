@@ -101,9 +101,9 @@ The previous report file itself is not present in the workspace, which limits di
 
 These items are suggestions for human review and approval before work begins.
 
-- **ID:** ACT-001 | **Finding:** CA-001 | **Suggested action:** Choose whether the connection-test file is temporary or persistent, then reconcile the setup walkthrough and technical specification. | **Priority:** High
-- **ID:** ACT-002 | **Finding:** CA-002 | **Suggested action:** Decide and document Event-to-Collection and Media Item-to-Collection cardinalities; mark unresolved relationships provisional until decided. | **Priority:** High
-- **ID:** ACT-003 | **Finding:** CA-006 | **Suggested action:** Define publication granularity and intended-media rules, then make the Event status definitions calculable. | **Priority:** Medium
-- **ID:** ACT-004 | **Finding:** CA-003 | **Suggested action:** Confirm the walkthrough number ranges and update the Envisionings index to list the actual walkthroughs. | **Priority:** Medium
-- **ID:** ACT-005 | **Finding:** CA-005 | **Suggested action:** Align walkthrough headings with filenames under the chosen naming convention. | **Priority:** Low | RESPONSE - CONFIRMED (PLEASE RETEST)
+- **ID:** ACT-001 | **Finding:** CA-001 | **Suggested action:** Choose whether the connection-test file is temporary or persistent, then reconcile the setup walkthrough and technical specification. | **Priority:** High | RESPONSE - FIXED (PLEASE RETEST)
+- **ID:** ACT-002 | **Finding:** CA-002 | **Suggested action:** Decide and document Event-to-Collection and Media Item-to-Collection cardinalities; mark unresolved relationships provisional until decided. | **Priority:** High | RESPONSE - ADDRESSED (PLEASE RETEST)
+- **ID:** ACT-003 | **Finding:** CA-006 | **Suggested action:** Define publication granularity and intended-media rules, then make the Event status definitions calculable. | **Priority:** Medium | RESPONSE - ADDRESSED BY REMOVING THE CONCEPT OF PUBLISHING FROM MEDIA 
+- **ID:** ACT-004 | **Finding:** CA-003 | **Suggested action:** Confirm the walkthrough number ranges and update the Envisionings index to list the actual walkthroughs. | **Priority:** Medium | RESPONSE - FIXED (PLEASE RETEST)
+- **ID:** ACT-005 | **Finding:** CA-005 | **Suggested action:** Align walkthrough headings with filenames under the chosen naming convention. | **Priority:** Low | RESPONSE - FIXED (PLEASE RETEST)
 - **ID:** ACT-006 | **Finding:** CA-004 | **Suggested action:** Confirm the deletion of the duplicate credential file as intentional and keep one canonical credential-storage document. | **Priority:** Low | RESPONSE - CONFIRMED (NO RETEST REQUIRED)

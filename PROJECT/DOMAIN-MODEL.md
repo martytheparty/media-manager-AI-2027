@@ -28,23 +28,25 @@ This section defines terms used throughout the project.
 
 Definitions should describe what a concept means within Media Manager, rather than simply providing a generic dictionary definition.
 
-### Media and Publication
+### Media and Organization
 
 | Term | Definition |
 |---|---|
 | Media | A photograph or video managed by the application. |
 | Media Item | One individual photograph or video. |
 | Collection | A named grouping of Media Items. |
-| Event | An occasion associated with a group of media. |
+| Event | An occasion associated with one or more Collections. |
 | Import | The process of bringing locally available media into Media Manager. |
-| Publication | The process of making media available for public viewing. |
-| Gallery | A public-facing presentation of published media. |
+| Upload | The process of transferring Media Items to the Remote Server. |
+| Event Page | The public-facing page associated with an Event. |
+| Page Publication | The process of making an Event Page available to the public. |
+| Gallery | A public-facing presentation of media associated with an Event. |
 
 ### SFTP and Remote Server
 
 | Term | Definition |
 |---|---|
-| Remote Server | The server used by the application to make published media available. |
+| Remote Server | The server used by the application to make uploaded media available for public access. |
 | SFTP | Secure File Transfer Protocol. The protocol used by Media Manager to communicate with the Remote Server and transfer files. |
 | SFTP Connection | An authenticated connection between Media Manager and the Remote Server using SFTP. |
 | SFTP Connection Test | A user-requested operation that verifies the application's ability to connect to the Remote Server, authenticate, access the configured Remote Directory, upload a test record, and verify that the record exists. |
@@ -66,7 +68,13 @@ Definitions should describe what a concept means within Media Manager, rather th
 | Key | An ambiguous term that must be qualified by context. It may refer to an Encryption Key or to the `key` property inside the Credential Data Object. These are not interchangeable. |
 | Encrypted | Describes data that has been transformed using an encryption process and cannot be recovered without the appropriate decryption key. In this project, the term primarily refers to Encrypted Credential Data. |
 
-These definitions are initial working definitions. They may be refined as the project develops.
+### Publication and Availability
+
+Media Upload and Event Page Publication are separate operations.
+
+Uploading Media Items makes the files available on the Remote Server. Publishing an Event Page makes the public-facing Event Page available to visitors.
+
+These operations have separate responsibilities and should not be treated as interchangeable.
 
 ## 2. Concepts and Relationships
 
@@ -74,13 +82,28 @@ This section describes how the concepts in the vocabulary relate to one another.
 
 The relationships defined here should help developers understand the responsibilities and boundaries of each concept.
 
-### Media and Publication
+### Media and Organization
 
-- A Collection contains Media Items.
-- An Event may be associated with one or more Collections.
+- A Collection contains references to Media Items.
 - A Media Item may belong to multiple Collections.
-- Media Items can be imported without being published.
-- Published media is made available through a public-facing Gallery.
+- An Event may be associated with multiple Collections.
+- A Collection may be associated with multiple Events.
+- Collections exist independently of Events.
+- Creating a Collection does not automatically associate it with an Event.
+- Associating a Collection with an Event does not create another Collection or duplicate its Media Items.
+- Events reference Collections rather than owning separate copies of their contents.
+
+The relationship between Events and Collections is many-to-many.
+
+### Media Upload and Page Publication
+
+- Media Items can be imported without being uploaded.
+- Media Items can be uploaded independently of Event Page Publication.
+- A Media Item needs to be uploaded only once, regardless of how many Collections or Events reference it.
+- Uploaded Media Items can be referenced by multiple Collections and Events.
+- Publishing an Event Page does not automatically upload its Media Items.
+- Uploading Media Items does not automatically publish an Event Page.
+- An Event Page can be published independently of whether all associated Media Items have been uploaded.
 
 ### SFTP and Remote Server
 
@@ -106,25 +129,39 @@ The relationships defined here should help developers understand the responsibil
 
 This section documents important distinctions and domain rules that should remain consistent throughout the application.
 
-### Importing and Publishing
+### Importing and Uploading
 
-Importing media and publishing media are separate operations.
+Importing media and uploading media are separate operations.
 
-Importing brings media into the application's management environment. Publishing makes selected media available for public viewing.
+Importing brings media into the application's management environment. Uploading transfers Media Items to the Remote Server.
 
-A successful import does not imply that the media has been published.
+A successful import does not imply that the media has been uploaded.
+
+### Uploading Media and Publishing Event Pages
+
+Uploading Media Items and publishing Event Pages are separate operations.
+
+Uploading makes Media Items available on the Remote Server. Publishing makes an Event Page available to the public.
+
+Neither operation automatically performs the other.
+
+Media Items can be uploaded independently and referenced by multiple Collections and Events. Event Pages can be published independently of the upload status of all associated media.
 
 ### Collections and Events
 
 A Collection and an Event are different concepts.
 
-A Collection groups Media Items. An Event describes an occasion associated with media.
+A Collection groups Media Items. An Event describes an occasion associated with one or more Collections.
 
-The exact relationship between Events and Collections remains subject to further definition.
+Collections exist independently of Events and can be associated with multiple Events.
 
-### Media Management and Remote Publication
+An Event can reference multiple Collections, and a Collection can be referenced by multiple Events.
 
-The Remote Server is the destination for published media. It is not the primary workspace for managing media.
+Associating a Collection with an Event does not duplicate the Collection or its Media Items.
+
+### Media Management and Remote Server
+
+The Remote Server is the destination for uploaded media. It is not the primary workspace for managing media.
 
 The primary purpose of Media Manager is to make sharing large collections of photographs and videos practical.
 
@@ -166,6 +203,8 @@ Some terms are commonly used to describe different things. Within this project, 
 
 | Ambiguous Term | Preferred Term | Meaning |
 |---|---|---|
+| Publish | Upload Media | Transfer Media Items to the Remote Server. |
+| Publish | Publish Event Page | Make an Event Page available to the public. |
 | Key | Encryption Key | The secret used to encrypt and decrypt the Credential Data Object. |
 | `key` | Credential Data Object `key` property | An ordinary property in the JSON Credential Data Object. |
 | Credentials | SFTP Credentials | The User Name and Password used for Remote Server authentication. |
@@ -184,13 +223,12 @@ Unresolved questions should remain visible until a decision is made. AI coding a
 
 Initial questions:
 
-- Can a Media Item belong to multiple Collections?
-- Can a Collection exist without being associated with an Event?
-- Can an Event contain multiple Collections?
+- What information should be displayed for each Collection?
+- Should Collection names have to be unique?
+- How does the user add Media Items to a Collection?
 - Can a Gallery present multiple Collections?
-- Can the same Media Item be included in multiple Galleries?
-- What is the precise distinction between imported, managed, prepared, and published media?
-- Does publication always involve an entire Collection, or can individual Media Items be published independently?
+- How should an Event Page present Media Items that have not yet been uploaded?
+- What happens when a Collection is deleted?
 - Should the application support additional SFTP authentication methods beyond User Name and Password?
 - Should the application eventually track when the Remote Server was last successfully tested?
 

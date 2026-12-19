@@ -8,6 +8,8 @@ A Collection is a named grouping of Media Items. Collections provide a way to or
 
 Collections exist independently of Events. A Collection can be created before it is associated with an Event.
 
+A Collection can be associated with multiple Events. Associating a Collection with an Event does not create another Collection or duplicate its Media Items.
+
 ## Opening the Collections List
 
 The user can navigate to the Collections List page from various places within Media Manager.
@@ -44,7 +46,11 @@ Collections exist independently and can be linked to Events separately.
 
 The user can associate an existing Collection with an Event from the Event management experience.
 
-This allows a Collection to be created and prepared before it is associated with an Event.
+A Collection can be associated with multiple Events. Each Event can also be associated with multiple Collections.
+
+Associating a Collection with multiple Events does not create additional copies of the Collection or its Media Items. The Events reference the same Collection and its contents.
+
+This allows a Collection to be created and prepared independently, then associated with one or more Events as needed.
 
 ## General Expectations
 
@@ -66,9 +72,8 @@ The following details can be explored as the Collection experience develops:
 - What information should be displayed for each Collection?
 - Should Collection names have to be unique?
 - How does the user add Media Items to a Collection?
-- Can a Collection be associated with multiple Events?
 - What happens when a Collection is deleted?
 
 ## Guiding Principle
 
-A Collection is an independent grouping of Media Items. The Collections List provides a central place to access Collections without requiring them to belong to a particular Event.
+A Collection is an independent grouping of Media Items that can be associated with multiple Events. The Collections List provides a central place to access Collections without requiring them to belong to a particular Event.
