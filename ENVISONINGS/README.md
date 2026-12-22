@@ -45,8 +45,8 @@ Example:
 | 200–299 | Media import |
 | 300–399 | Event, Catalog, & Media management |
 | 500–599 | Event publishing |
-| 500–599 | Media uploads |
-| 600–699 | Public media viewing |
+| 600–699 | Media uploads |
+| 700–799 | Public media viewing |
 
 Numbers identify and organize walkthroughs. They do not represent development priority or implementation order.
 

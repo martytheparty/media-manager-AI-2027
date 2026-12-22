@@ -1,4 +1,4 @@
-# 301-MANAGING-EVENTS
+# 301 - MANAGING EVENTS
 
 ## Purpose
 
@@ -6,7 +6,7 @@ The Events page allows the user to view and manage the Events created in Media M
 
 An Event represents an occasion or subject around which media is organized. Each Event can contain multiple Collections, and those Collections contain references to Media Items.
 
-The Events page provides an overview of the user's Events and allows them to create, select, edit, copy, delete, and publish Events.
+The Events page provides an overview of the user's Events and allows them to create, select, edit, copy, delete, and publish Event Pages.
 
 ## Opening the Events Page
 
@@ -20,41 +20,37 @@ If no Events exist, the page displays an empty state explaining that no Events h
 
 Events are displayed in a grid.
 
-Each Event should provide enough information for the user to identify it and understand its current publication status.
+Each Event should provide enough information for the user to identify it and understand whether its public-facing Event Page has been published.
 
 An Event should display:
 
 - Event Title
 - Event URL
-- Publication Status
+- Event Page Publication Status
 
 The user can select an Event to open and manage it.
 
-## Publication Status
+## Event Page Publication Status
 
-Each Event has a publication status indicating how much of its media is currently available to the public.
+Each Event has a publication status indicating whether its public-facing Event Page has been published.
 
-There are three possible statuses:
+There are two possible statuses:
 
 ### Unpublished
 
-None of the Event's media has been published.
+The Event Page has not been published.
 
-The Event is available for management within Media Manager but is not yet available to the public.
-
-### Partially Published
-
-Some of the Event's media has been published, but some has not.
-
-This can happen when the user publishes only selected Collections or Media Items, or when additional media is added after an earlier publication.
+The Event is available for management within Media Manager but its public-facing Event Page is not available to the public.
 
 ### Published
 
-All of the Event's media intended for publication has been published.
+The Event Page has been published and is available through the public-facing application.
 
-The Event and its published media are available through the public-facing application.
+Changes made to an Event after publication may require the Event Page to be published again before those changes become publicly visible.
 
-The publication status should be visible on the Events page without requiring the user to open the Event.
+Media upload status is independent of Event Page publication status. An Event Page's publication status does not indicate whether its associated Media Items have been uploaded to the Remote Server.
+
+The Events page should make the Event Page publication status visible without requiring the user to open the Event.
 
 ## Selecting an Event
 
@@ -73,7 +69,7 @@ The editable properties include:
 - Event Title
 - Event URL
 
-The Event Title is the human-readable name displayed within Media Manager and on the public-facing Event page.
+The Event Title is the human-readable name displayed within Media Manager and on the public-facing Event Page.
 
 The Event URL identifies the Event's public web address.
 
@@ -87,13 +83,17 @@ Copying an Event creates a new Event with its own identity.
 
 The new Event does not inherit the original Event Title or Event URL. The user must provide a new title and URL.
 
-The new Event includes copies of the original Event's Collections and their associations with Media Items.
+The new Event is associated with the same existing Collections as the original Event. Collections are reused, not copied.
 
-The underlying Media Items are referenced rather than physically duplicated.
+The underlying Media Items are also reused through their existing Collection associations. No Collections or Media Items are physically duplicated.
+
+Changes to a shared Collection are reflected in every Event associated with that Collection.
 
 This allows the user to create a new Event using media that is already managed by Media Manager.
 
-The original Event remains unchanged.
+The new Event has its own Event Page publication status. Copying an Event does not automatically publish the new Event Page.
+
+The original Event and its associations remain unchanged.
 
 ## Deleting an Event
 
@@ -103,23 +103,41 @@ An Event cannot be deleted while it contains Collections.
 
 The user must first remove or otherwise manage its Collections before deleting the Event.
 
-Deleting an Event does not automatically delete the underlying Media Items.
+Deleting an Event does not automatically delete the underlying Collections or Media Items.
 
-Media Items may be referenced by other Collections or Events and must be managed separately.
+Collections and Media Items may be associated with other Events and must be managed separately.
 
-## Publishing an Event
+## Publishing an Event Page
 
-The Events page provides a way for the user to initiate publication of an Event.
+The Events page provides a way for the user to initiate publication of an Event Page.
 
-The user can select the publishing action associated with an Event.
+The user can select the **Publish Event Page** action associated with an Event.
 
-The application then allows the user to publish the Event's media so it becomes available through the public-facing application.
+Publishing an Event Page makes its public-facing page available through the public-facing application.
 
-Publishing may include media that has not previously been published, as well as changes or additions made since the previous publication.
+Publishing an Event Page does not upload its associated Media Items to the Remote Server.
 
-The application should make the current publication status visible so the user can determine whether an Event needs to be published or updated.
+Media Items must be uploaded separately. A Media Item only needs to be uploaded once, even when it is referenced by multiple Collections or associated with multiple Events.
 
-The publication process itself is described in a separate envisioning document.
+Changes made to an Event after publication may require the Event Page to be published again.
+
+The application should make the current Event Page publication status visible so the user can determine whether an Event Page needs to be published or updated.
+
+The Event Page publication process itself is described in a separate envisioning document.
+
+## Media Upload and Event Page Publication
+
+Media Manager treats media upload and Event Page publication as separate operations.
+
+**Upload Media** makes a Media Item available on the Remote Server.
+
+**Publish Event Page** makes the public-facing Event Page available.
+
+Neither operation automatically performs the other.
+
+Uploading media does not publish an Event Page. Publishing an Event Page does not automatically upload its associated media.
+
+This distinction is important because Media Items and Collections can be shared across multiple Events. Uploading a Media Item once makes it available for use wherever it is referenced.
 
 ## General Expectations
 
@@ -129,10 +147,8 @@ The user should be able to identify:
 
 - Which Events exist.
 - Which Event they want to manage.
-- Which Events have not been published.
-- Which Events have been partially published.
-- Which Events have been fully published.
-- Which Events may need to be published or updated.
+- Which Event Pages have not been published.
+- Which Event Pages have been published.
+- Which Event Pages may need to be published again after changes.
 
-The Events page is the central place for managing the Events themselves and initiating publication.
-
+The Events page is the central place for managing Events and initiating Event Page publication.
