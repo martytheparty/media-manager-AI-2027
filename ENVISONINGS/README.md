@@ -43,7 +43,7 @@ Example:
 | 000–099 | Setup |
 | 100–199 | Login and authentication |
 | 200–299 | Media import |
-| 300–399 | Event, Catalog, & Media management |
+| 300–399 | Event and Collection management |
 | 500–599 | Event publishing |
 | 600–699 | Media uploads |
 | 700–799 | Public media viewing |
@@ -52,12 +52,26 @@ Numbers identify and organize walkthroughs. They do not represent development pr
 
 ## Walkthrough Documents
 
+### Current Walkthroughs
+
 | Document | Description |
 |---|---|
-| 100-LOGIN | General login experience |
-| 101-LOGIN-SET-KEY | Establishing an application key |
+| `000-SETUP-REMOTE-SERVER.md` | Configure and test the remote SFTP server |
+| `300-CREATE-FIRST-EVENT.md` | Create the first Event |
+| `301-MANAGING-EVENTS.md` | View and manage Events, including Event Page publication |
+| `302-EDIT-EVENT.md` | Edit an Event and manage its Collection associations |
+| `310-LIST-COLLECTIONS.md` | View and access Collections |
 
-This list will be expanded as additional walkthroughs are created.
+### Planned Walkthroughs
+
+The following walkthroughs are planned but do not yet have files in this directory:
+
+| Proposed Document | Description |
+|---|---|
+| `100-LOGIN.md` | General login experience |
+| `101-LOGIN-SET-KEY.md` | Establishing an application key |
+
+The list will be expanded as additional walkthroughs are created.
 
 ## Relationship to Other Documentation
 
