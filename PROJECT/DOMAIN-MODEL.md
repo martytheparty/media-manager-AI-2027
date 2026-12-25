@@ -92,6 +92,7 @@ The relationships defined here should help developers understand the responsibil
 - Creating a Collection does not automatically associate it with an Event.
 - Associating a Collection with an Event does not create another Collection or duplicate its Media Items.
 - Events reference Collections rather than owning separate copies of their contents.
+- An Event cannot be deleted while it has any associated Collections. Its Collection associations must be removed before the Event can be deleted.
 
 The relationship between Events and Collections is many-to-many.
 
@@ -158,6 +159,8 @@ Collections exist independently of Events and can be associated with multiple Ev
 An Event can reference multiple Collections, and a Collection can be referenced by multiple Events.
 
 Associating a Collection with an Event does not duplicate the Collection or its Media Items.
+
+An Event cannot be deleted while any Collections are associated with it. The associations must be removed before deletion. Removing an Event's association with a Collection does not delete the Collection or its Media Items.
 
 ### Media Management and Remote Server
 

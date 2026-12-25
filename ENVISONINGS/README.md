@@ -61,6 +61,7 @@ Numbers identify and organize walkthroughs. They do not represent development pr
 | `301-MANAGING-EVENTS.md` | View and manage Events, including Event Page publication |
 | `302-EDIT-EVENT.md` | Edit an Event and manage its Collection associations |
 | `310-LIST-COLLECTIONS.md` | View and access Collections |
+| `311-EDIT-COLLECTION.md` | Edit a Collection and manage its Media Items |
 
 ### Planned Walkthroughs
 

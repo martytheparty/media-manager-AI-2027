@@ -55,7 +55,7 @@ The Media Items are references to existing media managed by Media Manager. A Col
 
 A Media Item may belong to multiple Collections.
 
-Adding or removing a Media Item from a Collection changes that Collection's contents without duplicating or deleting the underlying media.
+Adding or removing a Media Item from a Collection changes that Collection's contents without duplicating or deleting the underlying media. Because Events reference the Collection itself, this membership change is reflected in every Event associated with that Collection.
 
 The specific workflow for importing and managing Media Items may be described in separate envisioning walkthroughs.
 
@@ -67,7 +67,7 @@ An Event can be associated with multiple Collections.
 
 These associations are managed through the Event management experience rather than through the Collection's basic editing properties.
 
-Editing a Collection does not automatically change its Event associations.
+Events reference Collections and do not own or define the Media Items inside them. Editing a Collection does not automatically change its Event associations, but changes to the Collection's name, description, or Media Item membership are changes to the shared Collection and apply wherever that Collection is associated.
 
 ## Saving Changes
 
@@ -77,7 +77,7 @@ The application should make it clear when there are unsaved changes.
 
 If the user attempts to leave the Collection with unsaved changes, the application should provide an appropriate warning.
 
-Changes to the Collection's name, description, or Media Item membership should be saved without affecting unrelated Collections or Events.
+Changes to the Collection's name, description, or Media Item membership should be saved to the shared Collection. Every associated Event references the modified Collection; unrelated Collections and Event-to-Collection associations remain unchanged.
 
 ## General Expectations
 
@@ -88,7 +88,7 @@ The Collection editing experience should allow the user to:
 - View and edit its description.
 - View the Media Items belonging to it.
 - Manage the Collection's Media Item membership.
-- Save changes without unintentionally affecting other Collections or Events.
+- Save changes to the shared Collection with a clear understanding that every associated Event references the modified Collection.
 
 A Collection remains independent of any particular Event, even when it is associated with one or more Events.
 

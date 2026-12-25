@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Media Manager requires access to a remote server to publish media for public viewing. Without a working remote server connection, the application cannot fulfill its primary purpose.
+Media Manager requires access to a remote server to upload Media Items for public access. Uploading media makes the files available on the remote server; publishing an Event Page is a separate operation. Without a working remote server connection, the application cannot upload Media Items.
 
 This walkthrough describes how a user establishes and tests the remote server connection.
 
@@ -26,7 +26,7 @@ If no remote server has been configured, Media Manager explains that a remote se
 
 The user is directed to the remote server setup screen.
 
-The application should make it clear why the connection is needed: Media Manager uses the remote server to publish media so that it can be viewed and shared publicly.
+The application should make it clear why the connection is needed: Media Manager uses the remote server to upload Media Items so they can be accessed by public Event Pages. Uploading Media Items does not publish an Event Page.
 
 The user should be able to return to this setup screen later to review or update the connection configuration.
 
@@ -42,7 +42,7 @@ The user provides:
 - **Port:** The SFTP server port.
 - **Username:** The username supplied by the hosting provider.
 - **Password:** The password associated with the SFTP account.
-- **Remote directory:** The existing directory on the remote server where Media Manager will place published media.
+- **Remote directory:** The existing directory on the remote server where Media Manager will place uploaded Media Items.
 
 The authentication method is normal username/password authentication.
 
@@ -85,7 +85,7 @@ The test performs the following operations:
 5. Verify that the test record exists in the expected remote location.
 6. Report the test results to the user.
 
-The test record is intentionally retained on the remote server. It is not ordinary published media and must not be treated as part of the user's media collections.
+The test record is intentionally retained on the remote server. It is not an uploaded Media Item and must not be treated as part of the user's media collections.
 
 If a test record from a previous successful test already exists, a subsequent successful test overwrites it with the new test record.
 
@@ -160,7 +160,7 @@ A more complete workflow for correcting an existing configuration that has stopp
 - The application should not create remote directories.
 - The application should test actual upload capability, not merely successful authentication.
 - The test record is retained on the remote server and overwritten by a subsequent successful test.
-- The test record is not ordinary published media.
+- The test record is not an uploaded Media Item.
 - Error messages should identify the operation that failed.
 - The user should be able to revisit the configuration and test the connection again.
 - Hosting-provider setup and administration remain outside the scope of Media Manager.

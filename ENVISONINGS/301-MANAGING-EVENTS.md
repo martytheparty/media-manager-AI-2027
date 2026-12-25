@@ -99,11 +99,11 @@ The original Event and its associations remain unchanged.
 
 The user can delete an Event.
 
-An Event cannot be deleted while it contains Collections.
+An Event cannot be deleted while it has any associated Collections.
 
-The user must first remove or otherwise manage its Collections before deleting the Event.
+The user must first remove all Collection associations from the Event before deleting it.
 
-Deleting an Event does not automatically delete the underlying Collections or Media Items.
+Removing an Event's association with a Collection does not delete the Collection or its Media Items. Deleting an Event does not automatically delete the underlying Collections or Media Items.
 
 Collections and Media Items may be associated with other Events and must be managed separately.
 

@@ -18,7 +18,7 @@ The Event's current information is displayed, including:
 
 - Event Title
 - Event URL
-- Publication Status
+- Event Page Publication Status
 - Associated Collections
 
 The user can edit the Event's information and manage its Collections.
@@ -57,12 +57,15 @@ The user can:
 
 - Create a new Collection for the Event by selecting the Create Collection link. The application takes the user to the Collection creation experience.
 - Link an existing Collection to the Event.
+- Remove an existing Collection association from the Event.
 
 Creating a new Collection allows the user to establish a new grouping of Media Items for the Event.
 
 Linking an existing Collection allows the user to associate a Collection that already exists in Media Manager with the Event.
 
 The user should be able to see which Collections are currently associated with the Event.
+
+An Event cannot be deleted while it has any associated Collections. The user must remove all of its Collection associations before deleting the Event. Removing an association does not delete the Collection or its Media Items; the Collection remains available to other Events that reference it.
 
 Collection management does not require duplicating the underlying Media Items. Collections maintain their associations with Media Items independently of the Event.
 
@@ -88,13 +91,14 @@ Changes that have not been saved must not be applied to the Event.
 
 ## Publication Status
 
-The Event's publication status remains visible while the user is managing it.
+The Event Page Publication Status remains visible while the user is managing the Event. It indicates whether the Event Page itself is available to the public; it does not indicate whether associated Media Items have been uploaded to the Remote Server.
 
 The possible statuses are:
 
-- **Unpublished:** None of the Event's media has been published.
-- **Partially Published:** Some of the Event's media has been published.
-- **Published:** All of the Event's media intended for publication has been published.
+- **Unpublished:** The Event Page has not been published and is not available to the public.
+- **Published:** The Event Page has been published and is available to the public.
+
+Changes made to an Event after publication may require the Event Page to be published again before those changes become publicly visible. Media upload status is independent of Event Page Publication Status.
 
 Editing the Event does not itself change the publication status.
 
