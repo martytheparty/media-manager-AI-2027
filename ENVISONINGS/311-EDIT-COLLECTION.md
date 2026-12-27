@@ -79,6 +79,8 @@ If the user attempts to leave the Collection with unsaved changes, the applicati
 
 Changes to the Collection's name, description, or Media Item membership should be saved to the shared Collection. Every associated Event references the modified Collection; unrelated Collections and Event-to-Collection associations remain unchanged.
 
+Saving changes updates the managed Collection but does not change its deployed public contents. The user can deploy the Collection to make its saved state available through every associated Event Page that has been published. Deploying a Collection does not publish any associated Event Page.
+
 ## General Expectations
 
 The Collection editing experience should allow the user to:
@@ -89,6 +91,7 @@ The Collection editing experience should allow the user to:
 - View the Media Items belonging to it.
 - Manage the Collection's Media Item membership.
 - Save changes to the shared Collection with a clear understanding that every associated Event references the modified Collection.
+- Deploy the saved Collection when its changes should become available through associated published Event Pages.
 
 A Collection remains independent of any particular Event, even when it is associated with one or more Events.
 

@@ -10,7 +10,7 @@ Creating the first Event is one of the initial steps in preparing Media Manager 
 
 ## Accessing the Events Page
 
-After configuring the application and Remote Server, the user can begin setting up their first Event.
+The user can begin setting up their first Event only after the Remote Server has been configured and successfully tested. Until then, normal application functionality is blocked and the user is directed to Remote Server setup.
 
 1. The user logs into Media Manager.
 2. The application displays its main interface, including a header/toolbar with navigation options.

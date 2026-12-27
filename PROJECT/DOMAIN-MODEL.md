@@ -38,6 +38,7 @@ Definitions should describe what a concept means within Media Manager, rather th
 | Event | An occasion associated with one or more Collections. |
 | Import | The process of bringing locally available media into Media Manager. |
 | Upload | The process of transferring Media Items to the Remote Server. |
+| Deployment | The process of making a saved Collection's current contents available to its associated public Event Pages. |
 | Event Page | The public-facing page associated with an Event. |
 | Page Publication | The process of making an Event Page available to the public. |
 | Gallery | A public-facing presentation of media associated with an Event. |
@@ -70,9 +71,9 @@ Definitions should describe what a concept means within Media Manager, rather th
 
 ### Publication and Availability
 
-Media Upload and Event Page Publication are separate operations.
+Media Upload, Collection Deployment, and Event Page Publication are separate operations.
 
-Uploading Media Items makes the files available on the Remote Server. Publishing an Event Page makes the public-facing Event Page available to visitors.
+Uploading Media Items makes the files available on the Remote Server. Deploying a Collection makes its saved contents available through associated public Event Pages. Publishing an Event Page makes the public-facing Event Page available to visitors.
 
 These operations have separate responsibilities and should not be treated as interchangeable.
 
@@ -96,7 +97,7 @@ The relationships defined here should help developers understand the responsibil
 
 The relationship between Events and Collections is many-to-many.
 
-### Media Upload and Page Publication
+### Media Upload, Collection Deployment, and Page Publication
 
 - Media Items can be imported without being uploaded.
 - Media Items can be uploaded independently of Event Page Publication.
@@ -105,6 +106,8 @@ The relationship between Events and Collections is many-to-many.
 - Publishing an Event Page does not automatically upload its Media Items.
 - Uploading Media Items does not automatically publish an Event Page.
 - An Event Page can be published independently of whether all associated Media Items have been uploaded.
+- Deploying a Collection does not publish an Event Page, and publishing an Event Page does not deploy its associated Collections.
+- Changes to a Collection's saved contents become publicly available through associated published Event Pages when that Collection is deployed.
 
 ### SFTP and Remote Server
 
@@ -147,6 +150,10 @@ Uploading makes Media Items available on the Remote Server. Publishing makes an 
 Neither operation automatically performs the other.
 
 Media Items can be uploaded independently and referenced by multiple Collections and Events. Event Pages can be published independently of the upload status of all associated media.
+
+### Deploying Collections
+
+Deployment applies to a Collection. It makes the Collection's saved state available through every associated Event Page that has been published. Saving a Collection edit alone does not change the deployed public contents. Deploying a Collection does not publish an associated Event Page.
 
 ### Collections and Events
 
@@ -208,6 +215,7 @@ Some terms are commonly used to describe different things. Within this project, 
 |---|---|---|
 | Publish | Upload Media | Transfer Media Items to the Remote Server. |
 | Publish | Publish Event Page | Make an Event Page available to the public. |
+| Deploy | Deploy Collection | Make a Collection's saved state available through associated published Event Pages. |
 | Key | Encryption Key | The secret used to encrypt and decrypt the Credential Data Object. |
 | `key` | Credential Data Object `key` property | An ordinary property in the JSON Credential Data Object. |
 | Credentials | SFTP Credentials | The User Name and Password used for Remote Server authentication. |

@@ -12,7 +12,7 @@ The configured server connection is essential to the application. This is not si
 
 ## General Behavior
 
-When a user attempts to access functionality that requires the remote server and no server connection has been configured, Media Manager guides the user through setting one up.
+The remote server must be configured and successfully tested before the user can use Media Manager. Until setup is complete, the only available application activity is configuring and testing the remote server; all other application functionality is blocked.
 
 The user provides the connection information, saves the configuration, and explicitly tests the connection.
 
@@ -22,7 +22,7 @@ The connection uses SFTP with normal username/password authentication.
 
 ## Accessing Remote Server Setup
 
-If no remote server has been configured, Media Manager explains that a remote server connection is required.
+If no remote server has been configured and successfully tested, Media Manager explains that setup is required before the user can use the application.
 
 The user is directed to the remote server setup screen.
 
@@ -106,7 +106,7 @@ The user should be able to see that:
 
 The application can then treat the remote server configuration as successfully tested.
 
-The user can continue to the application functionality that depends on the remote server.
+The user can continue to use Media Manager.
 
 ## Failed Connection Test
 
@@ -179,7 +179,7 @@ These items should not delay the initial implementation of remote server setup a
 
 This walkthrough is considered implemented when:
 
-1. A user without a configured remote server is guided through the setup process when attempting to use functionality that requires the server.
+1. A user without a configured and successfully tested remote server is guided through setup and cannot use normal application functionality until setup is complete.
 2. The user can enter and save the SFTP connection information.
 3. The user can explicitly test the saved configuration.
 4. The test verifies SFTP connectivity and username/password authentication.

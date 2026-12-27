@@ -87,7 +87,7 @@ The new Event is associated with the same existing Collections as the original E
 
 The underlying Media Items are also reused through their existing Collection associations. No Collections or Media Items are physically duplicated.
 
-Changes to a shared Collection are reflected in every Event associated with that Collection.
+Changes to a shared Collection are reflected in every associated Event's managed Collection. They become available through an already published Event Page when the Collection is deployed; deploying the Collection does not change the Event Page's publication status.
 
 This allows the user to create a new Event using media that is already managed by Media Manager.
 
