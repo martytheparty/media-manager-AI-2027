@@ -13,7 +13,7 @@ Existing approaches often make sharing large quantities of media unnecessarily c
 
 This project aims to make that process substantially easier.
 
-The application will provide a practical way to collect, manage, publish, and share large volumes of event media with the public.
+The application will provide a practical way to collect and manage large volumes of event media, then share it with the public through Events.
 
 ## 2. Application Vision
 
@@ -25,11 +25,11 @@ The intended workflow includes:
 
 - Importing large collections of photographs and videos.
 - Organizing and reviewing imported media.
-- Preparing media for publication.
+- Preparing media to be shared.
 - Uploading media to a public-facing environment.
-- Organizing published media into accessible collections.
+- Organizing shared media into accessible collections.
 - Providing a way for the public to browse and view shared media.
-- Managing published media and keeping local and remote collections synchronized.
+- Managing shared media and keeping local and remote collections synchronized.
 - Supporting ongoing additions and updates to existing collections.
 
 These capabilities should work together as parts of one cohesive application rather than feeling like unrelated utilities.
@@ -49,7 +49,7 @@ Getting that media to the people who want to see it presents several challenges:
 - Large collections are difficult to transfer and organize.
 - Manually preparing thousands of files is tedious.
 - Uploading large payloads can be slow and difficult to manage.
-- Keeping track of what has and has not been published becomes increasingly complicated.
+- Keeping track of what has and has not been made available for sharing becomes increasingly complicated.
 - Making large collections accessible to the public requires an organized presentation.
 - Adding new media and maintaining existing collections creates ongoing work.
 
@@ -67,11 +67,11 @@ The application should accommodate collections containing thousands of photograp
 
 ### Simplify Media Preparation
 
-Provide tools to import, organize, review, and prepare media for publication.
+Provide tools to import, organize, review, and prepare media to be shared.
 
 The process should minimize repetitive work while preserving appropriate user control.
 
-### Reliable Publication and Uploading
+### Sharing and Media Upload
 
 Uploading is a means of making media available to the public.
 
@@ -81,15 +81,15 @@ Upload operations should have clearly defined behavior, meaningful progress info
 
 ### Public Accessibility
 
-Published media should be easy for the intended audience to access.
+Shared media should be easy for the intended audience to access.
 
 The public-facing experience should make it practical to browse and view large collections without requiring visitors to understand the underlying media management process.
 
 ### Ongoing Media Management
 
-Publishing a collection should not be the end of the workflow.
+Making a Collection available for sharing should not be the end of the workflow.
 
-Users should be able to add media, manage existing collections, synchronize changes, and maintain published content over time.
+Users should be able to add media, manage existing Collections, synchronize changes, and maintain shared content over time.
 
 ### Maintainability
 
@@ -104,7 +104,7 @@ The application should prioritize clarity, efficiency, and operational control.
 For the person managing the media, it should be clear:
 
 - What media has been imported.
-- What media is ready for publication.
+- What media is ready to be shared.
 - What media has been uploaded.
 - What media is publicly available.
 - What operations are in progress.
@@ -113,7 +113,7 @@ For the person managing the media, it should be clear:
 
 For the public, the experience should be considerably simpler.
 
-Visitors should be able to find, browse, and view shared event media without having to navigate the complexity involved in collecting and publishing it.
+Visitors should be able to find, browse, and view shared Event media without having to navigate the complexity involved in collecting and sharing it.
 
 The application should favor predictable behavior over clever or surprising interactions.
 
@@ -186,9 +186,9 @@ The application should remain understandable as it grows.
 The project will be considered successful when:
 
 - Large collections of photographs and videos can be imported and managed efficiently.
-- The process of preparing and publishing event media is substantially easier.
+- The process of preparing and sharing Event media is substantially easier.
 - Large media collections can be uploaded reliably.
-- Published media is accessible to the intended public audience.
+- Shared media is accessible to the intended public audience.
 - Visitors can browse and view shared collections easily.
 - Existing collections can be maintained and updated reliably.
 - The architecture remains maintainable and understandable.

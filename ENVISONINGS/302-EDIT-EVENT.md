@@ -77,7 +77,7 @@ The application saves the updated Event information and confirms that the change
 
 The updated title and URL are reflected wherever the Event information is displayed.
 
-Changes to the Event's title or URL do not automatically publish the Event or its media.
+Changes to the Event's title or URL do not automatically publish its Event Page.
 
 Publication is a separate user action.
 
@@ -114,4 +114,4 @@ The Event remains associated with its Collections until the user changes those a
 
 ## Guiding Principle
 
-Editing an Event should be straightforward. The user should be able to manage its identity and Collection associations without unexpectedly changing its media or publishing anything.
+Editing an Event should be straightforward. The user should be able to manage its identity and Collection associations without unexpectedly changing its media or publishing its Event Page.

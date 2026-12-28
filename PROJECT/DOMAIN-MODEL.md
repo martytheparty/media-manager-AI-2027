@@ -28,6 +28,8 @@ This section defines terms used throughout the project.
 
 Definitions should describe what a concept means within Media Manager, rather than simply providing a generic dictionary definition.
 
+The project distinguishes local management from operations that make content available outside Media Manager. Manage is the general term for working with Media, Collections, and Events within the application. The three distinct external operations are Media Upload, Collection Deploy, and Event Publish. The word Publish is reserved exclusively for Events. Use Share when referring generally to making something available to the public.
+
 ### Media and Organization
 
 | Term | Definition |
@@ -36,18 +38,20 @@ Definitions should describe what a concept means within Media Manager, rather th
 | Media Item | One individual photograph or video. |
 | Collection | A named grouping of Media Items. |
 | Event | An occasion associated with one or more Collections. |
-| Import | The process of bringing locally available media into Media Manager. |
-| Upload | The process of transferring Media Items to the Remote Server. |
-| Deployment | The process of making a saved Collection's current contents available to its associated public Event Pages. |
-| Event Page | The public-facing page associated with an Event. |
-| Page Publication | The process of making an Event Page available to the public. |
+| Manage | The general activity of working with Media, Collections, and Events within Media Manager, including creating, viewing, editing, organizing, and maintaining them. Manage does not imply Media Upload, Collection Deploy, or Event Publish. |
+| Import | The process of bringing locally available media into Media Manager so that it can be managed by the application. |
+| Media Upload | The process of transferring Media Items to the Remote Server. |
+| Collection Deploy | The process of making a saved Collection's current contents available through its associated published Event Pages. |
+| Event Page | The page associated with an Event that can be made available to the public. |
+| Event Publish | The process of making an Event Page available to the public. The term Publish is reserved exclusively for Events. |
+| Share | Making something available to the public. Sharing describes public availability; it does not identify a particular transfer or deployment operation. |
 | Gallery | A public-facing presentation of media associated with an Event. |
 
 ### SFTP and Remote Server
 
 | Term | Definition |
 |---|---|
-| Remote Server | The server used by the application to make uploaded media available for public access. |
+| Remote Server | The server used by the application to store uploaded media and make deployed media available to public Event Pages. |
 | SFTP | Secure File Transfer Protocol. The protocol used by Media Manager to communicate with the Remote Server and transfer files. |
 | SFTP Connection | An authenticated connection between Media Manager and the Remote Server using SFTP. |
 | SFTP Connection Test | A user-requested operation that verifies the application's ability to connect to the Remote Server, authenticate, access the configured Remote Directory, upload a test record, and verify that the record exists. |
@@ -69,13 +73,17 @@ Definitions should describe what a concept means within Media Manager, rather th
 | Key | An ambiguous term that must be qualified by context. It may refer to an Encryption Key or to the `key` property inside the Credential Data Object. These are not interchangeable. |
 | Encrypted | Describes data that has been transformed using an encryption process and cannot be recovered without the appropriate decryption key. In this project, the term primarily refers to Encrypted Credential Data. |
 
-### Publication and Availability
+### Management, Sharing, and Availability
 
-Media Upload, Collection Deployment, and Event Page Publication are separate operations.
+Manage describes work performed within Media Manager on Media, Collections, and Events. It is distinct from operations that transfer or make content available outside the application.
 
-Uploading Media Items makes the files available on the Remote Server. Deploying a Collection makes its saved contents available through associated public Event Pages. Publishing an Event Page makes the public-facing Event Page available to visitors.
+Media Upload, Collection Deploy, and Event Publish are separate operations.
 
-These operations have separate responsibilities and should not be treated as interchangeable.
+Uploading Media Items transfers the files to the Remote Server. Deploying a Collection makes its saved contents available through associated Event Pages that have been published. Publishing an Event makes its Event Page available to the public.
+
+Share is the general term for making something available to the public. It describes public availability, not a fourth technical operation. Use Media Upload, Collection Deploy, or Event Publish when referring to the specific operation that makes the relevant content available.
+
+Manage, Share, Media Upload, Collection Deploy, and Event Publish have distinct meanings and should not be treated as interchangeable.
 
 ## 2. Concepts and Relationships
 
@@ -97,17 +105,19 @@ The relationships defined here should help developers understand the responsibil
 
 The relationship between Events and Collections is many-to-many.
 
-### Media Upload, Collection Deployment, and Page Publication
+### Management, Media Upload, Collection Deploy, and Event Publish
 
+- Media, Collections, and Events are managed within Media Manager.
+- Managing an item does not by itself perform Media Upload, Collection Deploy, or Event Publish.
 - Media Items can be imported without being uploaded.
-- Media Items can be uploaded independently of Event Page Publication.
+- Media Items can be uploaded independently of Event Publish.
 - A Media Item needs to be uploaded only once, regardless of how many Collections or Events reference it.
 - Uploaded Media Items can be referenced by multiple Collections and Events.
-- Publishing an Event Page does not automatically upload its Media Items.
-- Uploading Media Items does not automatically publish an Event Page.
-- An Event Page can be published independently of whether all associated Media Items have been uploaded.
-- Deploying a Collection does not publish an Event Page, and publishing an Event Page does not deploy its associated Collections.
-- Changes to a Collection's saved contents become publicly available through associated published Event Pages when that Collection is deployed.
+- Publishing an Event does not automatically upload its Media Items.
+- Uploading Media Items does not automatically publish an Event.
+- An Event can be published independently of whether all associated Media Items have been uploaded.
+- Deploying a Collection does not publish an Event, and publishing an Event does not deploy its associated Collections.
+- Changes to a Collection's saved contents become available for public sharing through associated published Event Pages when that Collection is deployed.
 
 ### SFTP and Remote Server
 
@@ -133,27 +143,27 @@ The relationship between Events and Collections is many-to-many.
 
 This section documents important distinctions and domain rules that should remain consistent throughout the application.
 
-### Importing and Uploading
+### Manage, Import, and Media Upload
 
-Importing media and uploading media are separate operations.
+Manage describes working with Media, Collections, and Events within Media Manager. Import brings locally available media into Media Manager so that it can be managed. Media Upload transfers Media Items to the Remote Server.
 
-Importing brings media into the application's management environment. Uploading transfers Media Items to the Remote Server.
+Managing or importing media does not imply that the media has been uploaded.
 
 A successful import does not imply that the media has been uploaded.
 
-### Uploading Media and Publishing Event Pages
+### Media Upload and Event Publish
 
-Uploading Media Items and publishing Event Pages are separate operations.
+Media Upload and Event Publish are separate operations.
 
-Uploading makes Media Items available on the Remote Server. Publishing makes an Event Page available to the public.
+Media Upload transfers Media Items to the Remote Server. Event Publish makes an Event's Event Page available to the public.
 
 Neither operation automatically performs the other.
 
-Media Items can be uploaded independently and referenced by multiple Collections and Events. Event Pages can be published independently of the upload status of all associated media.
+Media Items can be uploaded independently and referenced by multiple Collections and Events. Events can be published independently of the upload status of all associated media.
 
-### Deploying Collections
+### Collection Deploy
 
-Deployment applies to a Collection. It makes the Collection's saved state available through every associated Event Page that has been published. Saving a Collection edit alone does not change the deployed public contents. Deploying a Collection does not publish an associated Event Page.
+Collection Deploy applies to a Collection. It makes the Collection's saved state available through every associated Event Page that has been published. Saving a Collection edit alone does not change the deployed public contents. Deploying a Collection does not publish an associated Event.
 
 ### Collections and Events
 
@@ -169,13 +179,11 @@ Associating a Collection with an Event does not duplicate the Collection or its 
 
 An Event cannot be deleted while any Collections are associated with it. The associations must be removed before deletion. Removing an Event's association with a Collection does not delete the Collection or its Media Items.
 
-### Media Management and Remote Server
+### Management and Remote Server
 
-The Remote Server is the destination for uploaded media. It is not the primary workspace for managing media.
+Media, Collections, and Events are managed within Media Manager. The Remote Server is the destination for uploaded media and supports making deployed media available through public Event Pages; it is not the primary workspace for managing these domain objects.
 
-The primary purpose of Media Manager is to make sharing large collections of photographs and videos practical.
-
-Remote storage is a supporting capability, not the application's central purpose.
+The primary purpose of Media Manager is to make sharing large collections of photographs and videos practical. Remote storage is a supporting capability, not the application's central purpose.
 
 ### Credentials and Connection Configuration
 
@@ -213,9 +221,11 @@ Some terms are commonly used to describe different things. Within this project, 
 
 | Ambiguous Term | Preferred Term | Meaning |
 |---|---|---|
-| Publish | Upload Media | Transfer Media Items to the Remote Server. |
-| Publish | Publish Event Page | Make an Event Page available to the public. |
-| Deploy | Deploy Collection | Make a Collection's saved state available through associated published Event Pages. |
+| Manage | Manage Media, Collections, and Events | Work with these items within Media Manager. This does not imply any of the three external operations. |
+| Publish | Event Publish | Make an Event's Event Page available to the public. Publish is reserved exclusively for Events. |
+| Share | Share | Make something available to the public; use the specific operation name when referring to Media Upload, Collection Deploy, or Event Publish. |
+| Upload | Media Upload | Transfer Media Items to the Remote Server. |
+| Deploy | Collection Deploy | Make a Collection's saved state available through associated published Event Pages. |
 | Key | Encryption Key | The secret used to encrypt and decrypt the Credential Data Object. |
 | `key` | Credential Data Object `key` property | An ordinary property in the JSON Credential Data Object. |
 | Credentials | SFTP Credentials | The User Name and Password used for Remote Server authentication. |
@@ -224,7 +234,7 @@ Some terms are commonly used to describe different things. Within this project, 
 | Test | SFTP Connection Test | The complete user-requested connection, authentication, directory access, upload, and verification operation. |
 | Encrypted | Encrypted Credential Data | The stored encrypted representation of the Credential Data Object. |
 
-When writing code or documentation, prefer the more specific term when it prevents confusion.
+When writing code or documentation, prefer the more specific term when it prevents confusion. Use Manage for work performed within Media Manager. Do not use Manage to imply an external operation, and do not use Publish to mean Upload, Deploy, or generic public availability.
 
 ## 5. Unresolved Questions
 
