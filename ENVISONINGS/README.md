@@ -57,6 +57,7 @@ Numbers identify and organize walkthroughs. They do not represent development pr
 | Document | Description |
 |---|---|
 | `000-SETUP-REMOTE-SERVER.md` | Configure and test the remote SFTP server |
+| `200-MEDIA-IMPORT.md` | Copy media from a user-selected folder into Media Manager's local Media directory |
 | `300-CREATE-FIRST-EVENT.md` | Create the first Event |
 | `301-MANAGING-EVENTS.md` | View and manage Events, including Event Page publication |
 | `302-EDIT-EVENT.md` | Edit an Event and manage its Collection associations |
