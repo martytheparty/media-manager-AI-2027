@@ -18,7 +18,7 @@ The user provides the connection information, saves the configuration, and expli
 
 Media Manager does not assume that entering connection information means the server is accessible. The connection must be tested successfully before the application considers the setup complete.
 
-The connection uses SFTP with normal username/password authentication.
+The connection uses SFTP with normal username/password authentication. The user may optionally enable custom-key encryption and provide a custom encryption key when setting up the connection. The key is not stored by Media Manager and cannot be recovered. Credential encryption behavior is described in [`CREDENTIAL-STORAGE.md`](../TECHNICAL-DETAILS/CREDENTIAL-STORAGE.md).
 
 ## Accessing Remote Server Setup
 
@@ -43,6 +43,7 @@ The user provides:
 - **Username:** The username supplied by the hosting provider.
 - **Password:** The password associated with the SFTP account.
 - **Remote directory:** The existing directory on the remote server where Media Manager will place uploaded Media Items.
+- **Custom encryption key (optional):** The user may provide a key to enable custom-key encryption for saved credential information. The key is not stored by Media Manager.
 
 The authentication method is normal username/password authentication.
 
@@ -69,6 +70,8 @@ Saving the configuration does not establish that the server is accessible. It on
 The user must explicitly run the connection test.
 
 Sensitive connection information, particularly the password, must be stored securely. The password should not be displayed as ordinary readable text when the user revisits the configuration screen.
+
+If the user enables custom-key encryption, Media Manager uses the supplied key to encrypt and decrypt the saved credential payload and does not store the key. The user must provide the key during a session before Media Manager can use that payload. If the user forgets the key, Media Manager cannot recover it or use the saved credentials; the user must configure the remote server credentials again, with a new key or with default encryption. See [`CREDENTIAL-STORAGE.md`](../TECHNICAL-DETAILS/CREDENTIAL-STORAGE.md) for the encryption behavior.
 
 ## Testing the Connection
 
@@ -130,7 +133,7 @@ A failed test must not be reported as a successful connection.
 
 If a test fails before a new test record is successfully uploaded, an existing test record must not be removed. The application should report the failure without treating the presence of an older record as proof that the current test succeeded.
 
-The user should be able to review the configuration and run the test again.
+The user should be able to review the configuration and run the test again. If custom-key encryption is enabled, the user must provide the key during the session for the application to use the saved credentials. If the key has been forgotten, the user must configure the remote server credentials again because Media Manager cannot recover the key.
 
 ## Testing an Existing Configuration
 
@@ -163,6 +166,8 @@ A more complete workflow for correcting an existing configuration that has stopp
 - The test record is not an uploaded Media Item.
 - Error messages should identify the operation that failed.
 - The user should be able to revisit the configuration and test the connection again.
+- Custom-key encryption is optional. When enabled, its key is not stored or recoverable by Media Manager.
+- Forgetting the custom encryption key requires the user to configure the remote server credentials again.
 - Hosting-provider setup and administration remain outside the scope of Media Manager.
 
 ## Future Considerations
@@ -190,3 +195,6 @@ This walkthrough is considered implemented when:
 9. The application clearly reports successful and unsuccessful test results.
 10. The user can return to the configuration and run the test again.
 11. Media Manager never attempts to create the configured remote directory.
+12. The user can set up the connection with default encryption or with optional custom-key encryption.
+13. When custom-key encryption is enabled, Media Manager uses the supplied key to encrypt and decrypt the saved credential payload without storing or recovering the key.
+14. If the user forgets a configured key, the user must set up the connection again.
