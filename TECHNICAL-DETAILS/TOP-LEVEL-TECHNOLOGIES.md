@@ -1,0 +1,71 @@
+# Top-Level Technologies
+
+## Purpose
+
+This document records the top-level technologies selected for Media Manager and the roles they serve. It establishes the broad technology boundaries without selecting implementation details that have not yet been decided.
+
+## Technology Overview
+
+| Technology | Application area | Role |
+|---|---|---|
+| ImageMagick | Media preprocessing | Creates PNG thumbnails from image media and participates in video thumbnail processing. |
+| FFmpeg | Media preprocessing | Provides video decoding used to obtain the first frame for video thumbnails through ImageMagick's video delegate. |
+| HTML, CSS, and JavaScript; Angular under consideration | Remote Media Viewer | Provides the browser-based view for linked and browsable pictures and movies hosted remotely. The framework choice is open. |
+| Angular | Local Administration | Provides the local user interface for administrative media management workflows. |
+| Node.js | Local API | Runs the local API that supports the local application and its protected operations. |
+
+## Technology Responsibilities
+
+### ImageMagick and FFmpeg
+
+Media Preprocessing uses ImageMagick to apply image orientation, resize media, and write PNG thumbnails. Video thumbnails use the video's first frame. ImageMagick relies on an FFmpeg video delegate to decode that frame, so FFmpeg and a suitable ImageMagick build must be available to Media Manager.
+
+See [201 - Media Preprocessing](../ENVISONINGS/201-MEDIA-PREPROSSING.md) for the thumbnail behavior and its open questions.
+
+### Remote Media Viewer
+
+The Remote Media Viewer is a web page built with HTML, CSS, and JavaScript. Angular is also under consideration for the viewer. It provides links and presents pictures and movies from the remote media location.
+
+If Angular is selected, its application can be built as static browser assets. A distribution may install the viewer at the web root or under a subdirectory. The build and asset URLs must work at the selected mount path. Path-based client-side routes also require the remote web server to return the application entry page for deep links. These are distinct deployment concerns: supporting a subdirectory does not by itself establish deep-link fallback support. The distribution approach must account for both.
+
+The specific JavaScript libraries, browser support targets, deployment structure, and interaction details have not been selected here.
+
+### Local Administration
+
+The Local Administration interface uses Angular. It provides the local user interface for administration workflows, including media and event management.
+
+Angular version, project structure, and supporting libraries remain to be defined as implementation planning proceeds.
+
+### Local API
+
+The Local API runs on Node.js and supports operations performed by the local application. Existing project documentation assigns backend responsibilities such as filesystem access, protected operations, and SFTP transfer to this backend.
+
+The API framework, Node.js version, interface protocol, and packaging approach remain to be defined.
+
+## Relationship to Other Documentation
+
+- [Media Preprocessing](../ENVISONINGS/201-MEDIA-PREPROSSING.md) defines the thumbnail requirements for ImageMagick and FFmpeg.
+- [Filesystem Architecture](FILE-SYSTEM-ARCHITECTURE.md) describes the shared filesystem model and responsibilities of the applications and backend.
+- [Credential Storage](CREDENTIAL-STORAGE.md) defines credential encryption behavior relevant to protected local API operations.
+
+The Filesystem Architecture document currently describes both the Local Administration and Remote Media Viewer as Angular applications. The viewer framework is still under consideration, so that statement should be revisited once the remote hosting and routing constraints are known.
+
+## Open Technical Decisions
+
+The following choices are not established by this document:
+
+- Supported operating systems and packaging/distribution method for ImageMagick, FFmpeg, Node.js, and the local applications.
+- Required versions and update policy for each technology.
+- ImageMagick build configuration and supported media formats.
+- JavaScript libraries and browser support for the Remote Media Viewer.
+- How each distribution configures the viewer's mount path, including root and subdirectory installations.
+- Whether the remote host can serve the Remote Media Viewer entry page for deep links, and which route strategy the viewer should use.
+- Angular version, build configuration, and UI libraries for Local Administration.
+- Node.js API framework, API protocol, authentication/authorization boundaries, and runtime lifecycle.
+- How the Remote Media Viewer is deployed and how it accesses published media.
+
+These decisions should be documented when requirements or implementation planning establish them.
+
+## Guiding Principle
+
+Use each technology for its documented application role. Record version, packaging, framework, and deployment decisions separately when they become defined; do not infer them from the technology names alone.

@@ -111,16 +111,16 @@ These resource types may have different synchronization rules.
 
 Media uploads and downloads remain independently controllable operations.
 
-## 7. Angular Application Responsibilities
+## 7. Application Responsibilities
 
-The filesystem architecture is shared by both Angular applications:
+The filesystem architecture is shared by both applications:
 
 - Local Administration
 - Remote Media Viewer
 
 Both applications should be able to understand the same directory structure, JSON schemas, directory indexes, and object relationships.
 
-The filesystem data model should not depend on either application's implementation.
+The Local Administration application uses Angular. The Remote Media Viewer uses HTML, CSS, and JavaScript; whether it uses Angular remains undecided. The filesystem data model should not depend on either application's implementation.
 
 ### 7.1 Local Administration
 
@@ -150,7 +150,7 @@ The Remote Media Viewer should respect publication state and should not expose u
 
 ### 7.3 Shared Architecture
 
-Neither Angular application should require a different representation of Events, Collections, or Media.
+Neither application should require a different representation of Events, Collections, or Media.
 
 The two applications have different responsibilities, but they share the same underlying data model and filesystem conventions.
 
@@ -189,7 +189,7 @@ The following decisions require further investigation:
 4. How synchronization handles conflicting local and remote changes.
 5. How missing local media files are represented.
 6. How object identifiers map to filesystem paths.
-7. How dynamic Angular routes are constructed and refreshed.
+7. How dynamic Remote Media Viewer routes are constructed and refreshed, including deployment at the web root or under a subdirectory.
 8. How interrupted synchronization operations are recovered.
 9. Whether directory indexes are generated or incrementally maintained.
 10. How published resources relate to the filesystem representation.
