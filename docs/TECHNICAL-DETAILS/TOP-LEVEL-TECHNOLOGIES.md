@@ -12,6 +12,7 @@ This document records the top-level technologies selected for Media Manager and 
 | FFmpeg | Media preprocessing | Provides video decoding used to obtain the first frame for video thumbnails through ImageMagick's video delegate. |
 | HTML, CSS, and JavaScript; Angular under consideration | Remote Media Viewer | Provides the browser-based view for linked and browsable pictures and movies hosted remotely. The framework choice is open. |
 | Angular | Local Administration | Provides the local user interface for administrative media management workflows. |
+| Angular Material | Local Administration | Provides the Material Design component library and starter theme. |
 | Node.js | Local API | Runs the local API that supports the local application and its protected operations. |
 | Playwright | End-to-end testing | Runs browser-based end-to-end tests for the Media Manager applications. |
 
@@ -33,9 +34,9 @@ The specific JavaScript libraries, browser support targets, deployment structure
 
 ### Local Administration
 
-The Local Administration interface uses Angular. It provides the local user interface for administration workflows, including media and event management.
+The Local Administration interface uses Angular 22.3 with Angular Material 22.3. It provides the local user interface for administration workflows, including media and event management. The initial Angular workspace is named `media-manager-admin`, uses CSS component styles, and has routing enabled. Angular Material is configured with the Azure/Blue starter theme. Angular 22.3 supports Node.js `^22.22.3`, `^24.15.0`, or `^26.0.0`, according to the [Angular compatibility table](https://angular.dev/reference/versions).
 
-Angular version, project structure, and supporting libraries remain to be defined as implementation planning proceeds.
+The dependency versions and exact package ranges are recorded in [`admin-ui/package.json`](../../admin-ui/package.json) and [`admin-ui/package-lock.json`](../../admin-ui/package-lock.json). Additional UI libraries and the eventual visual theme remain open.
 
 ### Local API
 
@@ -78,7 +79,7 @@ The following choices are not established by this document:
 - JavaScript libraries and browser support for the Remote Media Viewer.
 - How each distribution configures the viewer's mount path, including root and subdirectory installations.
 - Whether the remote host can serve the Remote Media Viewer entry page for deep links, and which route strategy the viewer should use.
-- Angular version, build configuration, and UI libraries for Local Administration.
+- Local Administration build configuration beyond the generated Angular CLI setup, additional UI libraries, and the final visual theme.
 - Node.js API framework, API protocol, authentication/authorization boundaries, and runtime lifecycle.
 - How the Remote Media Viewer is deployed and how it accesses published media.
 
