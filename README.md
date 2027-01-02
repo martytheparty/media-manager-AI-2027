@@ -55,15 +55,16 @@ Documentation is a foundational part of this project.
 
 Requirements, architectural decisions, coding standards, and development progress will be documented and refined throughout the project.
 
-## Application Directories
+## Application and Test Directories
 
-The initial application source directories are:
+The initial application and test directories are:
 
 | Directory | Purpose |
 |---|---|
 | [`public/`](public/README.md) | Remote Media Viewer web application. |
 | [`admin-ui/`](admin-ui/README.md) | Local Angular administration application. |
 | [`api/`](api/README.md) | Local Node.js API. |
+| [`e2e/`](e2e/README.md) | Standalone Playwright end-to-end test project. |
 
 Project documentation is organized under [`docs/`](docs/README.md). See [Top-Level Technologies](docs/TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for the technology roles and decisions that remain open.
 

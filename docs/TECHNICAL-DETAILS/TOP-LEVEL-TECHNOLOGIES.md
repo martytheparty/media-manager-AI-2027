@@ -13,6 +13,7 @@ This document records the top-level technologies selected for Media Manager and 
 | HTML, CSS, and JavaScript; Angular under consideration | Remote Media Viewer | Provides the browser-based view for linked and browsable pictures and movies hosted remotely. The framework choice is open. |
 | Angular | Local Administration | Provides the local user interface for administrative media management workflows. |
 | Node.js | Local API | Runs the local API that supports the local application and its protected operations. |
+| Playwright | End-to-end testing | Runs browser-based end-to-end tests for the Media Manager applications. |
 
 ## Technology Responsibilities
 
@@ -42,17 +43,22 @@ The Local API runs on Node.js and supports operations performed by the local app
 
 The API framework, Node.js version, interface protocol, and packaging approach remain to be defined.
 
-## Initial Application Directories
+### End-to-End Testing
 
-The repository starts with three application directories:
+Playwright is maintained as a standalone NPM project in [`e2e/`](../../e2e/README.md). Its initial configuration targets Chromium, Firefox, and WebKit. Application startup commands and specific test workflows will be added when they are established.
+
+## Initial Application and Test Directories
+
+The repository starts with three application directories and one E2E testing directory:
 
 | Directory | Application | Purpose |
 |---|---|---|
 | [`public/`](../../public/README.md) | Remote Media Viewer | Holds the web application intended for remote publication. Its framework choice remains open. |
 | [`admin-ui/`](../../admin-ui/README.md) | Local Administration | Holds the local Angular administration application. |
 | [`api/`](../../api/README.md) | Local API | Holds the Node.js API used by the local application. |
+| [`e2e/`](../../e2e/README.md) | End-to-end testing | Holds the standalone Playwright project. |
 
-These directories establish application boundaries. They do not settle build tooling, package management, deployment details, or shared-code organization.
+These directories establish application and test boundaries. They do not settle build tooling, package management outside the E2E project, deployment details, or shared-code organization.
 
 ## Relationship to Other Documentation
 
