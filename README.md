@@ -65,7 +65,7 @@ The initial application source directories are:
 | [`admin-ui/`](admin-ui/README.md) | Local Angular administration application. |
 | [`api/`](api/README.md) | Local Node.js API. |
 
-See [Top-Level Technologies](TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for the technology roles and decisions that remain open.
+Project documentation is organized under [`docs/`](docs/README.md). See [Top-Level Technologies](docs/TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for the technology roles and decisions that remain open.
 
 ## Development Status
 

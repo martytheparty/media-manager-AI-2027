@@ -4,4 +4,4 @@ This directory holds the Node.js API used by the local application. The API supp
 
 The API framework, Node.js version, interface protocol, and packaging approach remain to be defined.
 
-See [Top-Level Technologies](../TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for technology decisions that remain open.
+See [Top-Level Technologies](../docs/TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for technology decisions that remain open.

@@ -4,4 +4,4 @@ This directory holds the local Angular application used to administer Media Mana
 
 Angular version, project structure, and supporting libraries remain to be defined.
 
-See [Top-Level Technologies](../TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for technology decisions that remain open.
+See [Top-Level Technologies](../docs/TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for technology decisions that remain open.

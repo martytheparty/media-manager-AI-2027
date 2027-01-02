@@ -48,9 +48,9 @@ The repository starts with three application directories:
 
 | Directory | Application | Purpose |
 |---|---|---|
-| [`public/`](../public/README.md) | Remote Media Viewer | Holds the web application intended for remote publication. Its framework choice remains open. |
-| [`admin-ui/`](../admin-ui/README.md) | Local Administration | Holds the local Angular administration application. |
-| [`api/`](../api/README.md) | Local API | Holds the Node.js API used by the local application. |
+| [`public/`](../../public/README.md) | Remote Media Viewer | Holds the web application intended for remote publication. Its framework choice remains open. |
+| [`admin-ui/`](../../admin-ui/README.md) | Local Administration | Holds the local Angular administration application. |
+| [`api/`](../../api/README.md) | Local API | Holds the Node.js API used by the local application. |
 
 These directories establish application boundaries. They do not settle build tooling, package management, deployment details, or shared-code organization.
 
