@@ -55,6 +55,18 @@ Documentation is a foundational part of this project.
 
 Requirements, architectural decisions, coding standards, and development progress will be documented and refined throughout the project.
 
+## Application Directories
+
+The initial application source directories are:
+
+| Directory | Purpose |
+|---|---|
+| [`public/`](public/README.md) | Remote Media Viewer web application. |
+| [`admin-ui/`](admin-ui/README.md) | Local Angular administration application. |
+| [`api/`](api/README.md) | Local Node.js API. |
+
+See [Top-Level Technologies](TECHNICAL-DETAILS/TOP-LEVEL-TECHNOLOGIES.md) for the technology roles and decisions that remain open.
+
 ## Development Status
 
 **Phase:** Project Definition and Planning

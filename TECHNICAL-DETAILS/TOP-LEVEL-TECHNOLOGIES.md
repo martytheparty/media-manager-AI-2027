@@ -42,13 +42,25 @@ The Local API runs on Node.js and supports operations performed by the local app
 
 The API framework, Node.js version, interface protocol, and packaging approach remain to be defined.
 
+## Initial Application Directories
+
+The repository starts with three application directories:
+
+| Directory | Application | Purpose |
+|---|---|---|
+| [`public/`](../public/README.md) | Remote Media Viewer | Holds the web application intended for remote publication. Its framework choice remains open. |
+| [`admin-ui/`](../admin-ui/README.md) | Local Administration | Holds the local Angular administration application. |
+| [`api/`](../api/README.md) | Local API | Holds the Node.js API used by the local application. |
+
+These directories establish application boundaries. They do not settle build tooling, package management, deployment details, or shared-code organization.
+
 ## Relationship to Other Documentation
 
 - [Media Preprocessing](../ENVISONINGS/201-MEDIA-PREPROSSING.md) defines the thumbnail requirements for ImageMagick and FFmpeg.
 - [Filesystem Architecture](FILE-SYSTEM-ARCHITECTURE.md) describes the shared filesystem model and responsibilities of the applications and backend.
 - [Credential Storage](CREDENTIAL-STORAGE.md) defines credential encryption behavior relevant to protected local API operations.
 
-The Filesystem Architecture document currently describes both the Local Administration and Remote Media Viewer as Angular applications. The viewer framework is still under consideration, so that statement should be revisited once the remote hosting and routing constraints are known.
+The [Filesystem Architecture](FILE-SYSTEM-ARCHITECTURE.md) describes Angular for Local Administration and leaves the Remote Media Viewer framework open, consistent with this document.
 
 ## Open Technical Decisions
 
